@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Website Is Updating</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="update.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #FFB627;
+    --ember: #F26B0F;
+    --rust: #C2410C;
+    --ink: #2B1200;
+    --cream: #FFF4D6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(165deg, var(--sun) 0%, var(--ember) 60%, var(--rust) 100%) fixed;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Hazard (construction) tape top and bottom */
+  body::before, body::after {
+    content: "";
+    position: fixed; left: 0; right: 0; height: 16px; z-index: 5;
+    background: repeating-linear-gradient(-45deg, var(--ink) 0 18px, var(--sun) 18px 36px);
+  }
+  body::before { top: 0; }
+  body::after { bottom: 0; }
+
+  /* Big faint gears in the corners (desktop only) */
+  .bg-gear { position: fixed; color: var(--ink); opacity: .1; pointer-events: none; display: none; }
+  .bg-gear.a { width: 380px; left: -120px; bottom: -120px; }
+  .bg-gear.b { width: 260px; right: -70px; top: 40px; }
+  @media (min-width: 800px) { .bg-gear { display: block; } }
+
+  main { position: relative; text-align: center; max-width: 760px; width: 100%; }
+
+  /* Maintenance icons row */
+  .icons { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: clamp(8px, 2.5vh, 22px); }
+  .icons svg { display: block; }
+  .gear-big { width: clamp(40px, 11vh, 84px); animation: spin 10s linear infinite; }
+  .gear-small { width: clamp(26px, 7vh, 52px); margin-left: -10px; animation: spin 6.5s linear infinite reverse; }
+  .wrench { width: clamp(36px, 10vh, 76px); margin-left: 14px; animation: rock 2.6s ease-in-out infinite; transform-origin: 50% 80%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes rock { 50% { transform: rotate(-18deg); } }
+
+  h1 {
+    font-size: clamp(1.5rem, min(8.5vw, 8vh), 4.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin-top: clamp(6px, 1.5vh, 12px);
+    font-size: clamp(.9rem, min(3.6vw, 2.8vh), 1.25rem);
+    color: rgba(43,18,0,.8);
+  }
+
+  .timer {
+    margin: clamp(14px, 4vh, 34px) auto 0;
+    display: flex; justify-content: center;
+    gap: clamp(8px, 2.5vw, 22px);
+    max-width: 620px;
+  }
+  .unit {
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 18px;
+    padding: clamp(8px, 2.6vh, 26px) 6px;
+  }
+  .unit b {
+    display: block;
+    font-size: clamp(1.8rem, min(10vw, 12vh), 4.6rem);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit span { display: block; margin-top: clamp(4px, 1vh, 8px); font-size: clamp(.7rem, min(2.8vw, 2.2vh), 1rem); opacity: .85; }
+  .note { margin-top: clamp(12px, 3vh, 26px); font-size: clamp(.8rem, min(3vw, 2.4vh), 1rem); color: rgba(43,18,0,.75); }
+  .done { display: none; font-size: clamp(1.8rem, 8vw, 3.6rem); font-weight: 800; margin-top: 30px; }
+
+  @media (max-width: 480px) {
+    .unit { border-radius: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gear-big, .gear-small, .wrench { animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- Reusable gear shape -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="gear" viewBox="-50 -50 100 100">
+      <circle r="40" fill="none" stroke="currentColor" stroke-width="12" stroke-dasharray="10.5 10.44"/>
+      <circle r="36" fill="currentColor"/>
+      <circle r="14" fill="#F26B0F"/>
+    </symbol>
+  </defs>
+</svg>
+
+<svg class="bg-gear a" aria-hidden="true"><use href="#gear" width="100%" height="100%"/></svg>
+<svg class="bg-gear b" aria-hidden="true"><use href="#gear" width="100%" height="100%"/></svg>
+
+<main>
+  <div class="icons" aria-hidden="true">
+    <svg class="gear-big" style="color:var(--ink)"><use href="#gear" width="100%" height="100%"/></svg>
+    <svg class="gear-small" style="color:var(--cream)"><use href="#gear" width="100%" height="100%"/></svg>
+    <svg class="wrench" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </svg>
+  </div>
+
+  <h1>My Website Is Updating</h1>
+  <p class="sub">We're making things better. Back in:</p>
+
+  <div class="timer" id="timer" role="timer" aria-live="off">
+    <div class="unit"><b id="months">0</b><span>Months</span></div>
+    <div class="unit"><b id="days">0</b><span>Days</span></div>
+    <div class="unit"><b id="hours">0</b><span>Hours</span></div>
+  </div>
+
+  <div class="done" id="done">We're back. Welcome!</div>
+  <p class="note" id="note">Thank you for your patience.</p>
+</main>
+
+<script>
+  // ============================================================
+  //  ✏️ CHANGE THE DATE HERE  (format: YYYY-MM-DDTHH:MM:SS)
+  //  Example: first day of Ramadan 2027 ≈ 8 Feb 2027
+  // ============================================================
+  const TARGET_DATE = "2027-02-08T00:00:00";
+  // ============================================================
+
+  const target = new Date(TARGET_DATE);
+
+  function addMonths(date, n) {
+    const d = new Date(date);
+    const day = d.getDate();
+    d.setDate(1);
+    d.setMonth(d.getMonth() + n);
+    const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(day, last));
+    return d;
+  }
+
+  function tick() {
+    const now = new Date();
+    if (now >= target) {
+      document.getElementById("timer").style.display = "none";
+      document.getElementById("note").style.display = "none";
+      document.querySelector(".sub").style.display = "none";
+      document.getElementById("done").style.display = "block";
+      return;
+    }
+    let months = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+    if (addMonths(now, months) > target) months--;
+    const rest = target - addMonths(now, months);
+    const days = Math.floor(rest / 86400000);
+    const hours = Math.floor((rest % 86400000) / 3600000);
+
+    document.getElementById("months").textContent = months;
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+  }
+
+  tick();
+  setInterval(tick, 30000);
+</script>
+</body>
+</html>
